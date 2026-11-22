@@ -1,0 +1,29 @@
+.wrapper{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    font-size:large;
+    height: 100vh;
+    margin:0;
+    font-weight: bold;
+}
+
+@media (min-width:792px){
+    .small{
+        display:none;
+    }
+    .Big{
+        background-color: Green;
+        font-size: larger;
+    }
+}
+
+@media(max-width:791px){
+    .Big{
+        display:none;
+    }
+    .small{
+        background-color: red;
+        font-size: larger;
+    }
+}

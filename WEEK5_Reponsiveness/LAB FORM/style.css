@@ -1,0 +1,26 @@
+body {
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+}
+.field{
+    margin: 16px;
+
+}
+.full-form{
+    margin: 16px;
+    gap:10px
+}
+h2{
+    display: grid;
+    font-size: 40px;
+    justify-content: center;
+    align-items: center;
+}   
+span{
+    color: green;
+}
