@@ -1,0 +1,15 @@
+.container{
+    border: 8px solid blueviolet;
+    display: flex;
+    min-height: 800px;
+    justify-content:center;
+    flex-wrap:wrap;
+    align-items: center;
+    gap:20px;
+}   
+.item{
+    height: 200px;
+    width: 200px;
+    background-color: blue;
+
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #547d8f;
+        }
+
+        form {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* the white card */
+        .full-form {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin: 0;
+            padding: 22px 0;
+            text-align: center;
+            font-size: 30px;
+            color: #666;
+            background: #eef0ef;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* every row inside the card */
+        .name, .Emails, .Password, .gender-hobbies,
+        .income-row, .profile-age, .Bio {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 0 40px;
+            margin-top: 18px;
+        }
+
+        .name { margin-top: 28px; }
+
+        /* rows that have only one column */
+        .Emails, .Bio {
+            grid-template-columns: 1fr;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label, .label {
+            color: #12b886;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 9px 10px;
+            font-size: 16px;
+            border: 1px solid #d4d8d7;
+            border-radius: 4px;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        /* radio + checkbox groups */
+        .options {
+            display: flex;
+            gap: 8px;
+        }
+
+        .options label {
+            color: #555;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        /* slider + green badge */
+        .slider-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-wrap input {
+            flex: 1;
+            accent-color: #12b886;
+        }
+
+        .badge {
+            background: #12b886;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 5px;
+        }
+
+        /* bottom grey bar with the button */
+        .footer {
+            margin-top: 20px;
+            padding: 14px 40px;
+            text-align: right;
+            background: #eef0ef;
+            border-top: 1px solid #ddd;
+        }
+
+        button {
+            background: #12b886;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 30px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0fa073;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="full-form">
+            <h1>Create Account</h1>
+
+            <div class="name">
+                <div class="field">
+                    <label for="first-name">First Name*</label>
+                    <input type="text" id="first-name" placeholder="enter your first name" required>
+                </div>
+                <div class="field">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" placeholder="enter your last name">
+                </div>
+            </div>
+
+            <div class="Emails">
+                <div class="field">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" placeholder="enter your email" required>
+                </div>
+            </div>
+
+            <div class="Password">
+                <div class="field">
+                    <label for="password">Password*</label>
+                    <input type="password" id="password" placeholder="enter your password" required>
+                </div>
+                <div class="field">
+                    <label for="confirm-password">Confirm Password*</label>
+                    <input type="password" id="confirm-password" placeholder="enter your password again" required>
+                </div>
+            </div>
+
+            <div class="gender-hobbies">
+                <div class="field">
+                    <span class="label">Gender:</span>
+                    <div class="options">
+                        <label><input type="radio" name="gender" value="male"> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <span class="label">Hobbies</span>
+                    <div class="options">
+                        <label><input type="checkbox" name="hobbies" value="music"> Music</label>
+                        <label><input type="checkbox" name="hobbies" value="sports"> Sports</label>
+                        <label><input type="checkbox" name="hobbies" value="travel"> Travel</label>
+                        <label><input type="checkbox" name="hobbies" value="movies"> Movies</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="income-row">
+                <div class="field">
+                    <label for="source">Source of Income</label>
+                    <select id="source">
+                        <option>Employed</option>
+                        <option>Self-employed</option>
+                        <option>Student</option>
+                        <option>Unemployed</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <span class="label">Income</span>
+                    <div class="slider-wrap">
+                        <input type="range" id="income" min="0" max="100" step="5" value="20">
+                        <span class="badge" id="income-value">20K</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-age">
+                <div class="field">
+                    <label for="avatar">Upload Profile Picture</label>
+                    <input type="file" id="avatar" accept="image/*">
+                </div>
+                <div class="field">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" value="18" min="0">
+                </div>
+            </div>
+
+            <div class="Bio">
+                <div class="field">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio"></textarea>
+                </div>
+            </div>
+
+            <div class="footer">
+                <button type="submit">Create</button>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        // show the slider value in the green badge
+        const slider = document.getElementById("income");
+        const badge = document.getElementById("income-value");
+        slider.addEventListener("input", () => {
+            badge.textContent = slider.value + "K";
+        });
+    </script>
+</body>
+</html>
